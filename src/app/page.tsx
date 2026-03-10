@@ -1,65 +1,226 @@
-import Image from "next/image";
+export default function HomePage() {
 
-export default function Home() {
+  const links = [
+    {
+      title: "My Favorite Finds",
+      text: "Products I truly love and use in daily life.",
+      url: "#about"
+    },
+    {
+      title: "Home Favorites",
+      text: "Decor, kitchen items, and cozy home pieces.",
+      url: "#about"
+    },
+    {
+      title: "Beauty Picks",
+      text: "My skincare and beauty routine favorites.",
+      url: "#about"
+    },
+    {
+      title: "Family Essentials",
+      text: "Daily life and family must-haves.",
+      url: "#about"
+    },
+    {
+      title: "Tech I Use",
+      text: "Smart gadgets and creator tools I use.",
+      url: "#about"
+    },
+    {
+      title: "Work With Me",
+      text: "Brand collaborations and partnerships.",
+      url: "#contact"
+    }
+  ]
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+
+    <main className="min-h-screen bg-[#f8f2ea] text-[#231b17]">
+
+      <header className="border-b border-black/10 bg-white">
+        <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+
+          <h1 className="text-xl font-semibold">
+            Gozde Gunduz
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+
+          <div className="flex gap-4">
+
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="https://www.instagram.com/gzdgunduz"
+              className="text-sm hover:underline"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              Instagram
+            </a>
+
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="https://www.tiktok.com/@gozdeada"
+              className="text-sm hover:underline"
             >
-              Learning
-            </a>{" "}
-            center.
+              TikTok
+            </a>
+
+            <a
+              href="https://wa.me/12013103988"
+              className="text-sm hover:underline"
+            >
+              WhatsApp
+            </a>
+
+          </div>
+
+        </div>
+      </header>
+
+
+
+      <section className="max-w-6xl mx-auto px-6 py-20">
+
+        <img
+          src="/gozde.jpg"
+          alt="Gozde Gunduz"
+          className="w-40 h-40 rounded-full object-cover mb-8"
+        />
+
+        <h2 className="text-5xl font-semibold leading-tight max-w-3xl">
+          Lifestyle, Family & Tech Content Creator
+        </h2>
+
+        <p className="mt-6 text-lg text-black/70 max-w-xl">
+          A curated space where I share my favorite products, daily life finds,
+          and collaborations. Think of this as a more elevated version of a
+          link-in-bio page.
+        </p>
+
+        <div className="mt-10 flex gap-4">
+
+          <a
+            href="#links"
+            className="bg-black text-white px-6 py-3 rounded-full text-sm"
+          >
+            Explore Links
+          </a>
+
+          <a
+            href="#contact"
+            className="border border-black px-6 py-3 rounded-full text-sm"
+          >
+            Contact Me
+          </a>
+
+        </div>
+
+      </section>
+
+
+
+      <section
+        id="links"
+        className="max-w-6xl mx-auto px-6 pb-24"
+      >
+
+        <h3 className="text-3xl font-semibold mb-10">
+          Explore
+        </h3>
+
+        <div className="grid md:grid-cols-3 gap-6">
+
+          {links.map((item) => (
+
+            <a
+              key={item.title}
+              href={item.url}
+              className="block bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition"
+            >
+
+              <h4 className="text-xl font-semibold mb-2">
+                {item.title}
+              </h4>
+
+              <p className="text-black/60 text-sm">
+                {item.text}
+              </p>
+
+            </a>
+
+          ))}
+
+        </div>
+
+      </section>
+
+
+
+      <section
+        id="about"
+        className="bg-white py-20"
+      >
+
+        <div className="max-w-6xl mx-auto px-6">
+
+          <h3 className="text-3xl font-semibold mb-6">
+            About
+          </h3>
+
+          <p className="text-lg max-w-2xl text-black/70">
+            I'm a lifestyle, family, and tech creator sharing everyday moments,
+            product finds, and brand collaborations with a community that loves
+            discovering new things.
           </p>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+      </section>
+
+
+
+      <section
+        id="contact"
+        className="py-20"
+      >
+
+        <div className="max-w-6xl mx-auto px-6">
+
+          <h3 className="text-3xl font-semibold mb-6">
+            Contact
+          </h3>
+
+          <p className="text-black/70 mb-4">
+            For brand collaborations or partnerships:
+          </p>
+
+          <p className="font-medium">
+            Email: gozdegunduzusa@gmail.com
+          </p>
+
+          <p className="font-medium">
+            WhatsApp: +1 201 310 3988
+          </p>
+
         </div>
-      </main>
-    </div>
-  );
+
+      </section>
+
+
+
+      <footer className="border-t border-black/10 py-8">
+
+        <div className="max-w-6xl mx-auto px-6 flex justify-between text-sm text-black/60">
+
+          <p>
+            © Gozde Gunduz
+          </p>
+
+          <p>
+            Creator Website
+          </p>
+
+        </div>
+
+      </footer>
+
+    </main>
+
+  )
+
 }
